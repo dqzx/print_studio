@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Студия печати — витрина</title>
+  <style>
+    body { font-family: sans-serif; max-width: 760px; margin: 32px auto; padding: 0 16px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+    .card { border: 1px solid #ddd; border-radius: 8px; padding: 16px; }
+    a { color: #1a56db; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Студия печати «Оттиск»</h1>
+    <p>Выберите изделие, чтобы посмотреть формат и цену за экземпляр.</p>
+  </header>
+
+  <main class="grid">
+    {% for code, item in catalog.items() %}
+      <article class="card">
+        <h2>{{ item.name }}</h2>
+        <p>Цена: <strong>{{ item.price }} ₽</strong></p>
+        <p><a href="{{ url_for('item_card', code=code) }}">Подробнее</a></p>
+      </article>
+    {% endfor %}
+  </main>
+</body>
+</html>

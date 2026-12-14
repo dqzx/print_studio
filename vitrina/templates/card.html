@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>{{ item.name }} — Студия печати</title>
+  <style>
+    body { font-family: sans-serif; max-width: 640px; margin: 32px auto; padding: 0 16px; }
+    .box { border: 1px solid #ddd; border-radius: 8px; padding: 20px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Студия печати «Оттиск»</h1>
+  </header>
+
+  <main class="box">
+    <h2>{{ item.name }}</h2>
+    <p><strong>Формат:</strong> {{ item.format }}</p>
+    <p><strong>Цена за экземпляр:</strong> {{ item.price }} ₽</p>
+    <p>{{ item.description }}</p>
+    <p><a href="{{ url_for('index') }}">← Вернуться в каталог</a></p>
+  </main>
+</body>
+</html>
