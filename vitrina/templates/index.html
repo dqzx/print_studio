@@ -2,29 +2,69 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8">
-  <title>Студия печати — витрина</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Студия печати «Оттиск» — витрина</title>
   <style>
-    body { font-family: sans-serif; max-width: 760px; margin: 32px auto; padding: 0 16px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
-    .card { border: 1px solid #ddd; border-radius: 8px; padding: 16px; }
-    a { color: #1a56db; text-decoration: none; }
-    a:hover { text-decoration: underline; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #f5f7fa;
+      color: #1f2937;
+      line-height: 1.5;
+    }
+    .wrap { max-width: 820px; margin: 48px auto; padding: 0 20px; }
+    header { margin-bottom: 28px; }
+    h1 { margin: 0 0 6px; font-size: 28px; }
+    .subtitle { margin: 0; color: #6b7280; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    }
+    .card h2 { margin: 0 0 8px; font-size: 20px; }
+    .price { font-size: 22px; font-weight: 700; margin: 0 0 16px; }
+    .btn {
+      display: inline-block;
+      text-align: center;
+      background: #2563eb;
+      color: #fff;
+      text-decoration: none;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-weight: 500;
+    }
+    .btn:hover { background: #1d4ed8; }
   </style>
 </head>
 <body>
-  <header>
-    <h1>Студия печати «Оттиск»</h1>
-    <p>Выберите изделие, чтобы посмотреть формат и цену за экземпляр.</p>
-  </header>
+  <div class="wrap">
+    <header>
+      <h1>Студия печати «Оттиск»</h1>
+      <p class="subtitle">Выберите изделие, чтобы посмотреть формат и цену за экземпляр.</p>
+    </header>
 
-  <main class="grid">
-    {% for code, item in catalog.items() %}
-      <article class="card">
-        <h2>{{ item.name }}</h2>
-        <p>Цена: <strong>{{ item.price }} ₽</strong></p>
-        <p><a href="{{ url_for('item_card', code=code) }}">Подробнее</a></p>
-      </article>
-    {% endfor %}
-  </main>
+    <main class="grid">
+      {% for code, item in catalog.items() %}
+        <article class="card">
+          <div>
+            <h2>{{ item.name }}</h2>
+            <p class="price">{{ item.price }} ₽</p>
+          </div>
+          <a class="btn" href="{{ url_for('item_card', code=code) }}">Подробнее</a>
+        </article>
+      {% endfor %}
+    </main>
+  </div>
 </body>
 </html>

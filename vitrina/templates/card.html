@@ -2,23 +2,58 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8">
-  <title>{{ item.name }} — Студия печати</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ item.name }} — Студия печати «Оттиск»</title>
   <style>
-    body { font-family: sans-serif; max-width: 640px; margin: 32px auto; padding: 0 16px; }
-    .box { border: 1px solid #ddd; border-radius: 8px; padding: 20px; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #f5f7fa;
+      color: #1f2937;
+      line-height: 1.5;
+    }
+    .wrap { max-width: 560px; margin: 48px auto; padding: 0 20px; }
+    .brand { margin: 0 0 20px; font-size: 15px; color: #6b7280; font-weight: 600; }
+    .box {
+      background: #fff;
+      border: 1px solid #e5e7eb;
+      border-radius: 12px;
+      padding: 28px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+    }
+    h1 { margin: 0 0 12px; font-size: 26px; }
+    .meta {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .badge {
+      background: #eff6ff;
+      color: #1d4ed8;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .desc { margin: 0 0 24px; color: #4b5563; }
+    .back { color: #2563eb; text-decoration: none; font-weight: 500; }
+    .back:hover { text-decoration: underline; }
   </style>
 </head>
 <body>
-  <header>
-    <h1>Студия печати «Оттиск»</h1>
-  </header>
-
-  <main class="box">
-    <h2>{{ item.name }}</h2>
-    <p><strong>Формат:</strong> {{ item.format }}</p>
-    <p><strong>Цена за экземпляр:</strong> {{ item.price }} ₽</p>
-    <p>{{ item.description }}</p>
-    <p><a href="{{ url_for('index') }}">← Вернуться в каталог</a></p>
-  </main>
+  <div class="wrap">
+    <p class="brand">Студия печати «Оттиск»</p>
+    <main class="box">
+      <h1>{{ item.name }}</h1>
+      <div class="meta">
+        <span class="badge">{{ item.format }}</span>
+        <span class="badge">{{ item.price }} ₽ / шт.</span>
+      </div>
+      <p class="desc">{{ item.description }}</p>
+      <a class="back" href="{{ url_for('index') }}">← Вернуться в каталог</a>
+    </main>
+  </div>
 </body>
 </html>
